@@ -69,6 +69,14 @@ export default function RootLayout() {
             }}
           />
           <Stack.Screen
+            name="year-recap"
+            options={{
+              headerShown: true,
+              title: '연간 결산',
+              headerBackTitle: '뒤로',
+            }}
+          />
+          <Stack.Screen
             name="backup"
             options={{
               headerShown: true,

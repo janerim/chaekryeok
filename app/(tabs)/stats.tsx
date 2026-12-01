@@ -64,6 +64,12 @@ export default function StatsScreen() {
             label="평균 평점"
             value={data.avgRating !== null ? `★ ${data.avgRating.toFixed(1)}` : '—'}
           />
+          <SummaryCard
+            label="독후감 (완독 중)"
+            value={
+              data.finished > 0 ? `${data.reportCount}/${data.finished}권` : '—'
+            }
+          />
         </View>
 
         <Section title="월별 완독 (최근 12개월)">
@@ -159,6 +165,16 @@ export default function StatsScreen() {
 
         <Pressable
           style={({ pressed }) => [styles.backupBtn, pressed && { opacity: 0.6 }]}
+          onPress={() => router.push('/year-recap')}
+        >
+          <Text style={styles.backupBtnText}>연간 결산 보기</Text>
+        </Pressable>
+        <Pressable
+          style={({ pressed }) => [
+            styles.backupBtn,
+            { marginTop: 0 },
+            pressed && { opacity: 0.6 },
+          ]}
           onPress={() => router.push('/backup')}
         >
           <Text style={styles.backupBtnText}>백업 / 복원</Text>
@@ -252,6 +268,7 @@ function computeStats(books: Book[]) {
     (b) => !!b.start_date && !b.finish_date && b.is_stopped !== 1
   );
   const finished = finishedBooks.length;
+  const reportCount = finishedBooks.filter((b) => b.has_report === 1).length;
   const reading = readingBooks.length;
 
   const periods = finishedBooks
@@ -305,6 +322,7 @@ function computeStats(books: Book[]) {
   return {
     total,
     finished,
+    reportCount,
     reading,
     avgDays,
     avgRating,
