@@ -229,6 +229,8 @@ export async function importBackup(
       short_review: b.short_review ?? null,
       short_review_updated_at: b.short_review_updated_at ?? null,
       read_count: b.read_count ?? 1,
+      // 이 항목이 없던 예전 백업은 미작성으로 복원된다.
+      has_report: b.has_report ? 1 : 0,
     };
     if (!input.title) continue;
     const newId = await insertBook(input);

@@ -20,6 +20,8 @@ export type Book = {
   start_date: string | null;
   finish_date: string | null;
   is_owned: number;
+  // 독후감을 썼는지 사용자가 직접 표시하는 값 (0/1). 앱 밖에서 쓴 독후감도 포함한다.
+  has_report: number;
   is_stopped: number;
   stopped_date: string | null;
   from_wishlist: number;
@@ -44,8 +46,10 @@ export type BookInput = Omit<
   | 'short_review_updated_at'
   | 'memo'
   | 'memo_updated_at'
+  | 'has_report'
 > & {
   short_review_updated_at?: string | null;
+  has_report?: number;
 };
 
 // 책 한 권에 시간순으로 쌓이는 메모/독후감 기록.
@@ -124,6 +128,11 @@ export async function getDB(): Promise<SQLite.SQLiteDatabase> {
   try {
     await dbInstance.execAsync(
       'ALTER TABLE books ADD COLUMN memo_updated_at TEXT'
+    );
+  } catch {}
+  try {
+    await dbInstance.execAsync(
+      'ALTER TABLE books ADD COLUMN has_report INTEGER DEFAULT 0'
     );
   } catch {}
   await dbInstance.execAsync(`
@@ -303,8 +312,8 @@ export async function insertBook(input: BookInput): Promise<number> {
     `INSERT INTO books
       (title, author, publisher, genre, cover_local_path, start_date, finish_date,
        is_owned, is_stopped, stopped_date, from_wishlist, wishlist_added_date, rating,
-       short_review, short_review_updated_at, read_count)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       short_review, short_review_updated_at, read_count, has_report)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     input.title,
     input.author,
     input.publisher,
@@ -320,7 +329,8 @@ export async function insertBook(input: BookInput): Promise<number> {
     input.rating,
     input.short_review,
     shortReviewAt,
-    input.read_count
+    input.read_count,
+    input.has_report ? 1 : 0
   );
   return result.lastInsertRowId;
 }
@@ -344,7 +354,7 @@ export async function updateBook(id: number, input: BookInput): Promise<void> {
        start_date = ?, finish_date = ?, is_owned = ?, is_stopped = ?,
        stopped_date = ?, from_wishlist = ?, wishlist_added_date = ?, rating = ?,
        short_review = ?, short_review_updated_at = ?,
-       read_count = ?, updated_at = datetime('now')
+       read_count = ?, has_report = ?, updated_at = datetime('now')
      WHERE id = ?`,
     input.title,
     input.author,
@@ -362,6 +372,7 @@ export async function updateBook(id: number, input: BookInput): Promise<void> {
     input.short_review,
     shortReviewAt,
     input.read_count,
+    input.has_report ? 1 : 0,
     id
   );
 }

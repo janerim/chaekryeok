@@ -198,6 +198,9 @@ function Row({ book }: { book: Book }) {
           {!!book.rating && (
             <Text style={styles.rating}>★ {book.rating.toFixed(1)}</Text>
           )}
+          {book.has_report === 1 && (
+            <Text style={styles.report}>✍️ 독후감</Text>
+          )}
         </View>
       </View>
     </Pressable>
@@ -310,6 +313,7 @@ const styles = StyleSheet.create({
   },
   chipText: { fontSize: 11, color: Colors.textSecondary },
   rating: { fontSize: 12, color: Colors.star, fontWeight: '600' },
+  report: { fontSize: 11, color: Colors.primary, fontWeight: '600' },
   sectionHeader: { backgroundColor: Colors.background, paddingTop: 4 },
   yearDivider: {
     flexDirection: 'row',

@@ -180,6 +180,11 @@ export default function BookDetailScreen() {
               <Text style={styles.badgeText}>{book.genre}</Text>
             </View>
           )}
+          {book.has_report === 1 && (
+            <View style={[styles.badge, { backgroundColor: Colors.primary }]}>
+              <Text style={styles.badgeText}>✍️ 독후감</Text>
+            </View>
+          )}
           {book.from_wishlist === 1 && (
             <View style={[styles.badge, { backgroundColor: Colors.accent }]}>
               <Text style={styles.badgeText}>🔖 위시리스트</Text>
@@ -217,6 +222,7 @@ export default function BookDetailScreen() {
         <View style={styles.card}>
           <Row label="소장 여부" value={book.is_owned === 1 ? '소장' : '미소장'} />
           <Row label="읽은 횟수" value={`${book.read_count}회`} />
+          <Row label="독후감" value={book.has_report === 1 ? '작성' : '미작성'} />
           <View style={styles.row}>
             <Text style={styles.rowLabel}>평점</Text>
             <View style={styles.rowValueWrap}>

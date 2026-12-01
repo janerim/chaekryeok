@@ -47,6 +47,7 @@ const EMPTY: BookInput = {
   rating: 0,
   short_review: '',
   read_count: 1,
+  has_report: 0,
 };
 
 export default function BookFormScreen() {
@@ -131,6 +132,7 @@ export default function BookFormScreen() {
         rating: b.rating ?? 0,
         short_review: b.short_review ?? '',
         read_count: b.read_count,
+        has_report: b.has_report ?? 0,
       });
       setLoaded({
         short_review: b.short_review,
@@ -473,6 +475,14 @@ export default function BookFormScreen() {
             </Field>
           </View>
         )}
+
+        <View style={styles.toggleRow}>
+          <Text style={styles.fieldLabel}>독후감 작성</Text>
+          <Switch
+            value={form.has_report === 1}
+            onValueChange={(v) => update('has_report', v ? 1 : 0)}
+          />
+        </View>
 
         <Field label="읽은 횟수">
           <View style={styles.counterRow}>
