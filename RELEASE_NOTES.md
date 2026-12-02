@@ -9,7 +9,7 @@ App Store Connect의 "이번 버전의 새로운 기능"에 넣는 문구를 모
 - `app.json`·`package.json`의 `version`을 1.2.0 으로 올렸다 (2026-12-02).
 - 새 패키지 `react-native-view-shot`, `expo-sharing` 이 들어왔다. 빌드 전에 `npx expo config --type introspect` 로 권한 문구가 새로 생기지 않았는지 본다 (1.0.3 리젝 참고).
 - 공유 시트의 "이미지 저장" 때문에 `app.json` 에 `NSPhotoLibraryAddUsageDescription` 을 넣었다. 이 문구가 없으면 저장을 누를 때 앱이 꺼진다.
-- 확인: 타입 체크와 iOS 번들 내보내기까지. **기기·시뮬레이터 화면은 아직 못 봤다.**
+- 확인: 타입 체크, 시뮬레이터 주요 화면 (2026-12-02). build 16 을 TestFlight 에 올렸다. 기기에서 볼 것은 [docs/testflight-1.2.0.md](docs/testflight-1.2.0.md).
 - 바뀐 것
   - 독후감 작성 여부: 등록·편집 화면 스위치, 상세 화면과 전체 기록 목록에 표시, 백업·복원 포함. 기존 책과 예전 백업은 미작성으로 시작 (2026-12-01)
   - 전체 기록: 정렬(최신·오래된·평점·제목)과 필터(독후감·소장·재독·장르). 평점순·제목순은 월별로 묶지 않음 (2026-12-01)
