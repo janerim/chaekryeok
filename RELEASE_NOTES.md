@@ -6,7 +6,7 @@ App Store Connect의 "이번 버전의 새로운 기능"에 넣는 문구를 모
 
 **가계력을 App Store에 출시할 때 같이 올린다.** 처음엔 모양만 맞추는 1.1.1 로 계획했지만, 2026-12-01 에 새 기능이 들어와 1.2.0 으로 올린다.
 
-- 올릴 때 `app.json`·`package.json`의 `version`을 1.2.0 으로 올린다 (지금은 1.1.0 그대로).
+- `app.json`·`package.json`의 `version`을 1.2.0 으로 올렸다 (2026-12-02).
 - 새 패키지 `react-native-view-shot`, `expo-sharing` 이 들어왔다. 빌드 전에 `npx expo config --type introspect` 로 권한 문구가 새로 생기지 않았는지 본다 (1.0.3 리젝 참고).
 - 공유 시트의 "이미지 저장" 때문에 `app.json` 에 `NSPhotoLibraryAddUsageDescription` 을 넣었다. 이 문구가 없으면 저장을 누를 때 앱이 꺼진다.
 - 확인: 타입 체크와 iOS 번들 내보내기까지. **기기·시뮬레이터 화면은 아직 못 봤다.**
