@@ -1,4 +1,4 @@
-# TestFlight 확인 목록 — 1.2.0 (build 16)
+# TestFlight 확인 목록 — 1.2.0 (build 17)
 
 1.2.0 을 심사에 내기 전에 실제 기기에서 확인한다. 바뀐 내용은 [RELEASE_NOTES.md](../RELEASE_NOTES.md) 의 1.2.0 항목에 있다.
 
@@ -25,9 +25,9 @@
 
 ## 2-1. 뒤로 버튼 (build 17 부터)
 
-build 16 에서 왼쪽 위 뒤로 버튼이 눌리지 않아 `react-native-screens` 를 4.19.0 으로 올렸다.
+build 16 에서 왼쪽 위 뒤로 버튼이 눌리지 않아 `react-native-screens` 를 4.19.0 으로 올렸다. build 17 에서 뒤로 버튼이 눌리는 것을 기기에서 확인했다 (2026-12-03).
 
-- [ ] 책 상세, 읽고 싶은 책 상세, 백업 / 복원, 연간 결산에서 뒤로 버튼이 눌린다
+- [x] 책 상세, 읽고 싶은 책 상세, 백업 / 복원, 연간 결산에서 뒤로 버튼이 눌린다
 - [ ] 같은 화면에 여러 번 들어갔다 나와도 계속 눌린다
 - [ ] 화면 왼쪽 끝에서 미는 뒤로 가기도 된다
 - [ ] 화면을 빠르게 오가도 터치가 멈추지 않는다
@@ -63,4 +63,4 @@ build 16 에서 왼쪽 위 뒤로 버튼이 눌리지 않아 `react-native-scree
 
 ## 다 통과하면
 
-App Store Connect 에서 1.2.0 버전을 만들고 build 16 을 붙인다. "새로운 기능" 문구는 [appstore-metadata.md](appstore-metadata.md) 에 있다. 문제가 있으면 고친 뒤 새 빌드(17)로 다시 확인한다.
+App Store Connect 에서 1.2.0 버전을 만들고 build 17 을 붙인다. "새로운 기능" 문구는 [appstore-metadata.md](appstore-metadata.md) 에 있다. 문제가 있으면 고친 뒤 새 빌드(18)로 다시 확인한다.
